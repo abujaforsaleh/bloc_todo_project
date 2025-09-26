@@ -4,7 +4,7 @@ class Todo {
   final String title;
   final bool completed;
 
-  Todo({
+  const Todo({
     required this.id,
     required this.title,
     this.completed = false,

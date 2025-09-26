@@ -1,6 +1,6 @@
-// states/todo_state.dart
-import 'package:bloc_todo_project/todo.dart';
+part of 'todo_bloc.dart'; // ONLY THIS LINE - NO IMPORTS
 
+@immutable
 class TodoState {
   final List<Todo> todos;
   final bool isLoading;

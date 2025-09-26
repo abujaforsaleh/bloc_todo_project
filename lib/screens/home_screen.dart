@@ -1,5 +1,4 @@
-import 'package:bloc_todo_project/todo_bloc.dart';
-import 'package:bloc_todo_project/todo_state.dart';
+import 'package:bloc_todo_project/bloc/todo_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -8,6 +7,7 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
     return Scaffold(
       appBar: AppBar(title: const Text('Todo BLoC')),
       body: BlocBuilder<TodoBloc, TodoState>(
@@ -55,22 +55,22 @@ class HomeScreen extends StatelessWidget {
 
   void _showAddTodoDialog(BuildContext context) {
     final textController = TextEditingController();
-
+    final todoBloc = context.read<TodoBloc>();
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (dialogContext) => AlertDialog(
         title: const Text('Add Todo'),
         content: TextField(controller: textController),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context),
+            onPressed: () => Navigator.pop(dialogContext),
             child: const Text('Cancel'),
           ),
           TextButton(
             onPressed: () {
               if (textController.text.isNotEmpty) {
-                context.read<TodoBloc>().add(TodoAddEvent(textController.text));
-                Navigator.pop(context);
+                todoBloc.add(TodoAddEvent(textController.text)); // Use pre-obtained bloc
+                Navigator.pop(dialogContext);
               }
             },
             child: const Text('Add'),

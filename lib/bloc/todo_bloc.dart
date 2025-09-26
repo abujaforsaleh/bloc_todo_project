@@ -1,10 +1,11 @@
-// bloc/todo_bloc.dart
 import 'package:bloc/bloc.dart';
-import 'package:bloc_todo_project/todo.dart';
-import 'package:bloc_todo_project/todo_state.dart';
+import 'package:meta/meta.dart'; // Import meta here for @immutable
 import 'package:uuid/uuid.dart';
-part 'todo_event.dart';
 
+import '../models/todo.dart' show Todo;
+
+part 'todo_event.dart';
+part 'todo_state.dart';
 
 class TodoBloc extends Bloc<TodoEvent, TodoState> {
   TodoBloc() : super(const TodoState()) {
@@ -15,15 +16,10 @@ class TodoBloc extends Bloc<TodoEvent, TodoState> {
   }
 
   void _onLoad(TodoLoadEvent event, Emitter<TodoState> emit) {
-    // Simulate loading
     emit(state.copyWith(isLoading: true));
 
-    // Simulate API call delay
     Future.delayed(const Duration(seconds: 1), () {
-      emit(state.copyWith(
-        isLoading: false,
-        todos: [], // Start with empty list
-      ));
+      emit(state.copyWith(isLoading: false, todos: []));
     });
   }
 
@@ -32,10 +28,7 @@ class TodoBloc extends Bloc<TodoEvent, TodoState> {
       id: const Uuid().v4(),
       title: event.title,
     );
-
-    emit(state.copyWith(
-      todos: [...state.todos, newTodo],
-    ));
+    emit(state.copyWith(todos: [...state.todos, newTodo]));
   }
 
   void _onToggle(TodoToggleEvent event, Emitter<TodoState> emit) {
@@ -44,15 +37,11 @@ class TodoBloc extends Bloc<TodoEvent, TodoState> {
           ? todo.copyWith(completed: !todo.completed)
           : todo;
     }).toList();
-
     emit(state.copyWith(todos: updatedTodos));
   }
 
   void _onDelete(TodoDeleteEvent event, Emitter<TodoState> emit) {
-    final updatedTodos = state.todos
-        .where((todo) => todo.id != event.id)
-        .toList();
-
+    final updatedTodos = state.todos.where((todo) => todo.id != event.id).toList();
     emit(state.copyWith(todos: updatedTodos));
   }
 }
